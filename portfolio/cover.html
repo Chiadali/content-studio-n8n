@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0e0918; --panel:#1b1528; --line:#2f2642; --text:#f4f1fa; --muted:#a49cb6; --pink:#ea4b71; --orange:#ff9b5b; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1600px; height: 1000px; background: var(--bg); color: var(--text); font-family: 'Open Sans', sans-serif;
+    background-image: radial-gradient(rgba(255,255,255,.09) 1.4px, transparent 1.4px); background-size: 26px 26px; overflow: hidden; position: relative; }
+  .glow { position: absolute; width: 900px; height: 900px; border-radius: 50%; filter: blur(120px); opacity: .35; }
+  .g1 { background: var(--pink); top: -420px; right: -260px; } .g2 { background: #7a5af8; bottom: -520px; left: -300px; opacity: .25; }
+  .wrap { position: relative; padding: 110px 120px; }
+  .badge { display: inline-flex; gap: 10px; align-items: center; font-size: 20px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 10px 20px; border-radius: 999px; background: linear-gradient(135deg, var(--pink), var(--orange)); }
+  h1 { font-size: 112px; font-weight: 800; letter-spacing: -.03em; margin-top: 36px; line-height: 1; }
+  .sub { font-size: 31px; max-width: 1300px; color: var(--muted); margin-top: 22px; }
+  .sub b { color: var(--text); font-weight: 600; }
+  .flow { display: flex; align-items: center; margin-top: 110px; }
+  .node { width: 170px; height: 150px; background: var(--panel); border: 2px solid var(--line); border-radius: 22px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.45); position: relative; }
+  .node.hot { border-color: var(--pink); box-shadow: 0 0 0 4px rgba(234,75,113,.18), 0 14px 40px rgba(0,0,0,.45); }
+  .icon { font-size: 46px; line-height: 1; }
+  .label { font-size: 19px; font-weight: 600; text-align: center; line-height: 1.2; }
+  .link { flex: 1; height: 3px; background: linear-gradient(90deg, var(--pink), var(--orange)); position: relative; min-width: 24px; }
+  .link::before, .link::after { content: ''; position: absolute; top: -6px; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 3px solid var(--pink); }
+  .link::before { left: -8px; } .link::after { right: -8px; border-color: var(--orange); }
+  .x3 { position: absolute; top: -16px; right: -16px; background: linear-gradient(135deg, var(--pink), var(--orange)); font-weight: 800; font-size: 18px;
+    padding: 4px 11px; border-radius: 999px; }
+  .loop { position: absolute; left: 0; right: 0; bottom: -54px; text-align: center; font-size: 17px; color: var(--orange); font-weight: 600; white-space: nowrap; }
+  .foot { position: absolute; bottom: 80px; left: 120px; right: 120px; display: flex; justify-content: space-between; font-size: 22px; color: var(--muted); }
+  .foot b { color: var(--text); }
+</style></head>
+<body>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <span class="badge">⚡ HackItaly · n8n AI Automation Hackathon</span>
+    <h1>Content Studio</h1>
+    <p class="sub">From this week's news to <b>3 Substack</b>, <b>3 LinkedIn</b> and <b>3 Instagram</b> posts, approved in chat.</p>
+    <div class="flow">
+      <div class="node"><div class="icon">💬</div><div class="label">Chat<br>request</div></div>
+      <div class="link"></div>
+      <div class="node"><div class="icon">📰</div><div class="label">Google News<br>search</div></div>
+      <div class="link"></div>
+      <div class="node"><div class="x3">×3</div><div class="icon">✍️</div><div class="label">Parallel<br>writers</div></div>
+      <div class="link"></div>
+      <div class="node"><div class="icon">🎨</div><div class="label">Instagram<br>images</div></div>
+      <div class="link"></div>
+      <div class="node"><div class="icon">🗄️</div><div class="label">Supabase<br>table + storage</div></div>
+      <div class="link"></div>
+      <div class="node hot"><div class="icon">✅</div><div class="label">Human<br>approval</div><div class="loop">↺ revise with memory</div></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>n8n</b> · OpenAI · Google News RSS · Supabase</span><span>~$0.25 per batch of 9 posts</span></div>
+</body></html>

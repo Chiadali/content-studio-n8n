@@ -1,0 +1,6 @@
+.env
+*.local.json
+portfolio/raw/
+tools/__pycache__/
+.DS_Store
+portfolio/CARD.md

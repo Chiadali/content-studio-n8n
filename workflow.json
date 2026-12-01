@@ -1,0 +1,1217 @@
+{
+  "name": "Content Studio · News → Substack, LinkedIn, Instagram",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "initialMessages": "Hi! 👋 Tell me what this week's content should be about (e.g. \"AI agents for startup marketing teams\" or \"this week's OpenAI and Google news, with a critical take on costs\").\n\nI'll research the latest news, draft 3 Substack newsletters, 3 LinkedIn posts and 3 Instagram posts with images, and wait for your approval.",
+        "options": {
+          "title": "Content Studio",
+          "subtitle": "News → Substack · LinkedIn · Instagram",
+          "inputPlaceholder": "What should we write about this week?",
+          "responseMode": "responseNodes",
+          "customCss": "/* Content Studio · n8n-style chat theme (Chat node → Options → Custom Chat Styling) */\n@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');\n\n:root {\n  --bg: #0e0918;          /* n8n dark */\n  --panel: #1b1528;       /* node card */\n  --panel-2: #231b33;\n  --line: #2f2642;\n  --text: #f4f1fa;\n  --muted: #a49cb6;\n  --pink: #ea4b71;        /* n8n brand */\n  --orange: #ff9b5b;\n  --purple: #7a5af8;\n  --grad: linear-gradient(135deg, var(--pink) 0%, #f2665c 55%, var(--orange) 100%);\n\n  --chat--font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;\n  --chat--color--primary: var(--pink);\n  --chat--color--primary-shade-50: #d93f64;\n  --chat--color--primary--shade-100: #c93659;\n  --chat--color--secondary: var(--pink);\n  --chat--color-secondary-shade-50: #d93f64;\n  --chat--color-dark: var(--text);\n  --chat--color-typing: var(--muted);\n\n  --chat--header--background: rgba(14, 9, 24, 0.82);\n  --chat--header--color: var(--text);\n  --chat--header--padding: 16px max(24px, calc((100% - 820px) / 2));\n  --chat--heading--font-size: 1.15rem;\n  --chat--subtitle--font-size: 0.82rem;\n  --chat--subtitle--line-height: 1.4;\n  --chat--body--background: transparent;\n  --chat--footer--background: transparent;\n  --chat--footer--padding: 12px 24px 22px;\n  --chat--footer--border-top: none;\n\n  --chat--message--font-size: 0.95rem;\n  --chat--message-line-height: 1.65;\n  --chat--message--padding: 22px 26px;\n  --chat--message--border-radius: 14px;\n  --chat--message--margin-bottom: 14px;\n  --chat--message--bot--background: var(--panel);\n  --chat--message--bot--color: var(--text);\n  --chat--message--bot--border: 1px solid var(--line);\n  --chat--message--user--background: var(--pink);\n  --chat--message--user--color: #ffffff;\n  --chat--message--pre--background: var(--panel-2);\n  --chat--messages-list--padding: 28px 24px;\n\n  --chat--input--container--background: var(--panel);\n  --chat--input--container--border: 1px solid var(--line);\n  --chat--input--container--border-radius: 14px;\n  --chat--input--background: transparent;\n  --chat--input--text-color: var(--text);\n  --chat--input--send--button--color: var(--pink);\n}\n\n/* n8n canvas: dark background with the dotted grid */\nhtml, body, #n8n-chat { background: var(--bg); color: var(--text); }\n.chat-layout {\n  background-color: var(--bg);\n  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);\n  background-size: 20px 20px;\n}\n\n/* Header with an n8n-like node-chain mark */\n.chat-layout .chat-header { position: sticky; top: 0; z-index: 2; backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }\n.chat-layout .chat-heading { justify-content: flex-start; }\n.chat-layout .chat-header h1 { font-weight: 700; letter-spacing: -0.01em; margin: 0; display: flex; align-items: center; gap: 10px; }\n.chat-layout .chat-header h1::before {\n  content: ''; width: 34px; height: 12px; flex: none;\n  background:\n    radial-gradient(circle at 6px 6px, #fff 3px, transparent 3.5px),\n    radial-gradient(circle at 17px 6px, #fff 3px, transparent 3.5px),\n    radial-gradient(circle at 28px 6px, #fff 3px, transparent 3.5px),\n    linear-gradient(#fff, #fff) center / 22px 2px no-repeat;\n  filter: drop-shadow(0 0 6px rgba(234, 75, 113, 0.6));\n}\n.chat-layout .chat-header h1::after {\n  content: 'n8n'; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px;\n  background: var(--grad); color: #fff;\n}\n.chat-layout .chat-header p { color: var(--muted); margin: 4px 0 0; }\n\n/* Centered reading column */\n.chat-messages-list, .chat-layout .chat-footer > * { max-width: 820px; margin-left: auto; margin-right: auto; }\n.chat-messages-list { width: 100%; box-sizing: border-box; }\n\n/* Messages = n8n nodes: dark cards, gradient accent on the left */\n.chat-message { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35); }\n.chat-message.chat-message-from-bot { border-bottom-left-radius: 4px; max-width: 100%; border-left: 3px solid var(--pink) !important; }\n.chat-message.chat-message-from-user {\n  background: var(--grad) !important; border-bottom-right-radius: 4px; max-width: 75%; padding: 12px 18px;\n  box-shadow: 0 8px 24px rgba(234, 75, 113, 0.35);\n}\n.chat-message.chat-message-from-user p { margin: 0; }\n\n/* Draft typography */\n.chat-message-markdown h1 { font-size: 1.3rem; font-weight: 700; margin: 0 0 18px; letter-spacing: -0.01em; }\n.chat-message-markdown h2 {\n  display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;\n  color: #fff; background: var(--grad); padding: 5px 12px; border-radius: 6px; margin: 10px 0 4px;\n}\n.chat-message-markdown h3 { font-size: 1.02rem; font-weight: 600; margin: 22px 0 6px; color: #fff; }\n.chat-message-markdown h4 { font-size: 0.92rem; font-weight: 600; margin: 18px 0 6px; color: var(--orange); }\n.chat-message-markdown p { margin: 0 0 10px; }\n.chat-message-markdown em { color: var(--muted); }\n.chat-message-markdown strong { font-weight: 600; color: #fff; }\n.chat-message-markdown a { color: #ff8aa6; text-decoration: none; border-bottom: 1px solid rgba(234, 75, 113, 0.35); }\n.chat-message-markdown a:hover { color: #fff; border-bottom-color: var(--pink); }\n.chat-message-markdown hr { border: 0; height: 1px; background: var(--line); margin: 22px 0; }\n.chat-message-markdown img {\n  display: block; width: 100%; max-width: 360px; border-radius: 12px; margin: 8px 0;\n  border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);\n}\n.chat-message-markdown code { background: var(--panel-2); padding: 2px 6px; border-radius: 4px; }\n\n/* Input */\n.chat-inputs { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); overflow: hidden; }\n.chat-inputs textarea { font-family: var(--chat--font-family); color: var(--text) !important; background: transparent !important; padding: 14px 16px !important; }\n.chat-inputs textarea::placeholder { color: var(--muted); }\n.chat-input-send-button, .chat-input-file-button { background: transparent !important; }\n.chat-input-send-button:hover { color: var(--orange); }\n\n/* Typing dots in brand colour */\n.chat-message-typing .chat-message-typing-circle { background: var(--pink); }\n\n@media (max-width: 640px) {\n  :root { --chat--messages-list--padding: 18px 14px; --chat--message--padding: 16px 18px; --chat--header--padding: 14px 16px; }\n  .chat-message.chat-message-from-user { max-width: 88%; }\n}\n"
+        }
+      },
+      "id": "0050eae5-5c71-483b-ad0b-4f7068127d27",
+      "name": "Chat",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "b76f2f47-fd2d-4805-8ee7-c188146d01d2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e9c032b4-a508-4d84-a2cb-c7474ae79c02",
+              "name": "supabase_url",
+              "value": "https://YOUR-PROJECT.supabase.co",
+              "type": "string"
+            },
+            {
+              "id": "576e0bc8-67c1-40ea-9a8f-d4ff25ec1ebf",
+              "name": "bucket",
+              "value": "content",
+              "type": "string"
+            },
+            {
+              "id": "7e4dc80c-5850-4fa9-8afb-4c48c3bc6fd7",
+              "name": "table",
+              "value": "content_items",
+              "type": "string"
+            },
+            {
+              "id": "325e2262-faf3-4f5e-94f6-caa10cc4f285",
+              "name": "text_model",
+              "value": "gpt-6.1-sol",
+              "type": "string"
+            },
+            {
+              "id": "8daa5f05-058b-48c9-9a13-d45f57db3098",
+              "name": "reasoning_effort",
+              "value": "low",
+              "type": "string"
+            },
+            {
+              "id": "d9887cd2-305d-4437-921b-8a931160a4ae",
+              "name": "news_days",
+              "value": "7",
+              "type": "string"
+            },
+            {
+              "id": "b44b38a7-de58-4a37-a696-f17faa522b28",
+              "name": "max_news",
+              "value": "12",
+              "type": "string"
+            },
+            {
+              "id": "980fcffc-e84e-4a01-bf03-fc55ba4895b2",
+              "name": "image_model",
+              "value": "gpt-image-2.6-sunburst",
+              "type": "string"
+            },
+            {
+              "id": "f2a7f8c8-c41a-4017-8c15-cf1590b7a2d4",
+              "name": "image_quality",
+              "value": "medium",
+              "type": "string"
+            },
+            {
+              "id": "26789023-bdc6-4bd3-80e9-b8640a03851c",
+              "name": "image_size",
+              "value": "1024x1024",
+              "type": "string"
+            },
+            {
+              "id": "73f38052-469d-4a0e-8b39-57610c827130",
+              "name": "image_style",
+              "value": "modern tech illustration on a deep dark purple-black background (#0e0918) with a subtle dotted grid, vibrant pink-to-orange gradient accents (#ea4b71 to #ff9b5b) and touches of violet, glowing rounded node cards connected by thin lines, clean flat shapes, bold white sans-serif headline",
+              "type": "string"
+            },
+            {
+              "id": "d444d091-12f9-489d-87a6-471e2f56625e",
+              "name": "language",
+              "value": "English",
+              "type": "string"
+            },
+            {
+              "id": "73fbfa26-9a66-49cc-90b1-8b789e26dbdb",
+              "name": "profile",
+              "value": "Chiara builds AI agents and automations: voice agents, inbox triage, n8n workflows, Lovable prototypes. She works with OpenAI, Gemini, ElevenLabs, n8n and Python.\nShe comes from business and marketing, takes part in hackathons and is active in Milan's startup ecosystem.\nShe sits between people who run companies and people who build with AI, and wants to be the bridge between the two.\nShe tests things before talking about them: she measures time, cost and results, and says openly what didn't work.",
+              "type": "string"
+            },
+            {
+              "id": "8380b83d-34d6-4887-a962-6483476fc14b",
+              "name": "buyer_persona",
+              "value": "**Giulia, 32, Marketing Manager at a B2B SaaS startup in Milan (Series A, 35 people, selling across Europe, working in English).**\nShe runs a marketing team of three on a tight budget, with a board that expects pipeline growth every quarter. She already uses ChatGPT every day, but nothing in her team is automated end to end.\n\n- **Goals:** ship more content and campaigns with the same team, automate the repetitive work (content repurposing, lead routing, reporting) and understand which AI tools are worth paying for.\n- **Frustrations:** too much hype and too few real examples. Tools that look great in a demo and then nobody uses. She has no developer of her own, so every automation competes with the product roadmap for engineering time. She fears an \"AI-sounding\" brand voice.\n- **What convinces her:** concrete cases with numbers (hours saved, cost per run), honest limits, \"I tried it on…\", and a first step she can take on Monday morning without asking engineering.\n- **What turns her off:** unexplained jargon, \"this will change everything\", posts that sell without giving anything.\n- **Where she reads:**\n  - LinkedIn every day, between meetings: short posts.\n  - Newsletters on the weekend, when she has time to go deeper.\n  - Instagram in the evening: quick, visual takeaways.\n\n*Secondary audience:* students and junior marketers who want to get into AI and watch how builders work.",
+              "type": "string"
+            },
+            {
+              "id": "3d4a4424-fd53-4de7-add4-1f3228427f66",
+              "name": "tone_of_voice",
+              "value": "- Open with a **concrete fact** (a piece of news, a number, something that happened), never with an announcement.\n- First person, short sentences, one idea per paragraph.\n- Explain **what it means in practice** for a startup marketing team.\n- Say **what doesn't work** or what the limit is too.\n- For lists use arrows →, never long bullet lists.\n- At most 3-4 hashtags, at the end. Few emoji or none.\n- End with a **real question** to the reader, or with a concrete next step.\n- **Never:** \"revolutionary\", \"game changer\", \"in today's fast-paced world\", buzzword lists, invented numbers or invented personal experiences. If a piece needs one of Chiara's experiences, leave a placeholder in square brackets, for example [add here when you tried X], so she can fill it in.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "0242c8c7-6d83-49ff-894f-749de92160ce",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: $json.text_model,\n  reasoning: { effort: 'low' },\n  instructions: 'The user wants social media content about a topic. Extract the topic, any specific angle they asked for, and write a short Google News search query (2-5 words, no operators) that finds the most relevant news of the past days on that topic. Prefer general terms to long phrases.',\n  input: $json.chatInput,\n  text: { format: { type: 'json_schema', name: 'research_plan', strict: true, schema: {\n \"type\": \"object\",\n \"additionalProperties\": false,\n \"required\": [\n  \"topic\",\n  \"angle\",\n  \"news_query\"\n ],\n \"properties\": {\n  \"topic\": {\n   \"type\": \"string\",\n   \"description\": \"The topic in a few words\"\n  },\n  \"angle\": {\n   \"type\": \"string\",\n   \"description\": \"Specific angle or request from the user, empty string if none\"\n  },\n  \"news_query\": {\n   \"type\": \"string\",\n   \"description\": \"Google News search query in English, 2-5 words, no operators\"\n  }\n }\n}\n  } }\n}) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "16079b23-beed-4d53-8d1e-190892dd1e0f",
+      "name": "Plan the search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "",
+          "name": "OpenAI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads the structured JSON returned by the OpenAI Responses API\nfunction readResponse(r) {\n  if (r.error) throw new Error('OpenAI: ' + (r.error.message || JSON.stringify(r.error)));\n  const msg = (r.output || []).find(o => o.type === 'message');\n  const t = msg && (msg.content || []).find(c => c.type === 'output_text');\n  if (!t) throw new Error('OpenAI returned no text (status: ' + r.status + ', ' + JSON.stringify(r.incomplete_details || {}) + ')');\n  return JSON.parse(t.text);\n}\n\nconst cfg = $('Config').first().json;\nconst plan = readResponse($input.first().json);\nconst slug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')\n  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);\nconst now = new Date().toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '-');\nconst days = Number(cfg.news_days) || 7;\nconst feed = (hl, gl, ceid) =>\n  `https://news.google.com/rss/search?q=${encodeURIComponent(plan.news_query + ' when:' + days + 'd')}&hl=${hl}&gl=${gl}&ceid=${ceid}`;\nconst base = { ...plan, run_id: `${now}-${slug(plan.topic)}` };\n// Two English editions (US + UK) for wider coverage of sources\nreturn [\n  { json: { ...base, edition: 'US', url: feed('en-US', 'US', 'US:en') } },\n  { json: { ...base, edition: 'UK', url: feed('en-GB', 'GB', 'GB:en') } },\n];"
+      },
+      "id": "417bef25-7501-4185-9452-79103a306e5a",
+      "name": "Build news search",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "xml"
+            }
+          }
+        }
+      },
+      "id": "e2e23642-f298-4b6c-b4fb-3800ea07c27a",
+      "name": "Search news (Google News)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst req = $('Build news search').first().json;\n\n// Reads the two feeds, alternates them in Google News relevance order, removes duplicates\nconst decode = t => String(t || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\").trim();\nconst field = (x, tag) => { const m = x.match(new RegExp(`<${tag}[^>]*>([\\\\s\\\\S]*?)</${tag}>`)); return m ? decode(m[1]) : ''; };\nconst groups = $input.all().map(it => (String(it.json.xml || '').match(/<item>[\\s\\S]*?<\\/item>/g) || [])\n  .map(x => ({ title: field(x, 'title'), url: field(x, 'link'), date: field(x, 'pubDate') }))\n  .filter(n => n.title && n.url && !/ - (YouTube|TikTok|Facebook|Instagram)$/i.test(n.title)));  // no video/social posts as sources\nconst seen = new Set();\nconst news = [];\nfor (let i = 0; groups.some(g => i < g.length); i++) {\n  for (const g of groups) {\n    const n = g[i];\n    if (!n) continue;\n    const key = n.title.toLowerCase().replace(/\\s+-\\s+[^-]+$/, '').trim();\n    if (seen.has(key)) continue;\n    seen.add(key);\n    news.push(n);\n  }\n}\nconst top = news.slice(0, Number(cfg.max_news) || 12);\nif (!top.length) throw new Error(`No news found for \"${req.news_query}\" in the last ${cfg.news_days} days. Try a broader topic.`);\n\nconst sources = top.map((n, i) => ({ n: i + 1, title: n.title, url: n.url,\n  date: n.date ? new Date(n.date).toISOString().slice(0, 10) : '' }));\nconst briefing = sources.map(s => `[${s.n}] ${s.title} (${s.date})`).join('\\n');\nconst sourceList = sources.map(s => `[${s.n}] ${s.url}`).join('\\n');\n\nconst specs = {\"substack\": \"## Substack (newsletter)\\n- 450-650 words of markdown in body_markdown, without repeating the title.\\n- Sections with ##: \\\"What happened\\\", \\\"Why it matters for your marketing team\\\", \\\"What you can do this week\\\" (2-3 concrete steps).\\n- Specific, non-clickbait title (max 70 characters). One-sentence subtitle.\", \"linkedin\": \"## LinkedIn\\n- 700-1300 characters. First line: a concrete fact that stops the scroll (max 12 words).\\n- Paragraphs of 1-2 sentences, lists with \\u2192, end with a real question to the reader.\\n- 3 hashtags in the hashtags field (without #), not in the text.\", \"instagram\": \"## Instagram (single image post)\\n- image_text: max 6 words, it will be written large on the image.\\n- image_prompt: describes a square image that fits the story (scene, composition, mood). Do not describe the style or the text: they are added automatically. No real company logos, no recognizable real people.\\n- caption: 400-900 characters. Hook in the first line, 3-4 lines of value, final call to action (save or comment). Max 2 emoji.\\n- 5-8 hashtags in the hashtags field (without #). alt_text: a description of the image for people who can't see it.\"};\nconst schemas = {\"substack\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"posts\"], \"properties\": {\"posts\": {\"type\": \"array\", \"description\": \"Exactly 3 posts\", \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"title\", \"subtitle\", \"body_markdown\", \"sources\"], \"properties\": {\"title\": {\"type\": \"string\"}, \"subtitle\": {\"type\": \"string\"}, \"body_markdown\": {\"type\": \"string\"}, \"sources\": {\"type\": \"array\", \"items\": {\"type\": \"integer\"}, \"description\": \"Numbers [n] of the sources used\"}}}}}}, \"linkedin\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"posts\"], \"properties\": {\"posts\": {\"type\": \"array\", \"description\": \"Exactly 3 posts\", \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"text\", \"hashtags\", \"sources\"], \"properties\": {\"text\": {\"type\": \"string\"}, \"hashtags\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"sources\": {\"type\": \"array\", \"items\": {\"type\": \"integer\"}, \"description\": \"Numbers [n] of the sources used\"}}}}}}, \"instagram\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"posts\"], \"properties\": {\"posts\": {\"type\": \"array\", \"description\": \"Exactly 3 posts\", \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"image_text\", \"image_prompt\", \"caption\", \"hashtags\", \"alt_text\", \"sources\"], \"properties\": {\"image_text\": {\"type\": \"string\"}, \"image_prompt\": {\"type\": \"string\"}, \"caption\": {\"type\": \"string\"}, \"hashtags\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"alt_text\": {\"type\": \"string\"}, \"sources\": {\"type\": \"array\", \"items\": {\"type\": \"integer\"}, \"description\": \"Numbers [n] of the sources used\"}}}}}}};\nconst names = { substack: 'Substack', linkedin: 'LinkedIn', instagram: 'Instagram' };\nconst input = `User request: ${$('Chat').first().json.chatInput}\\nTopic: ${req.topic}\\nAngle: ${req.angle || 'none'}\\n\\nNEWS HEADLINES (past ${cfg.news_days} days, most relevant first):\\n${briefing}\\n\\nLINKS:\\n${sourceList}`;\n\nreturn ['substack', 'linkedin', 'instagram'].map(platform => {\n  const platformName = names[platform];\n  const spec = specs[platform];\n  return { json: {\n    platform,\n    run_id: req.run_id,\n    topic: req.topic,\n    briefing,\n    sources,\n    body: {\n      model: cfg.text_model,\n      reasoning: { effort: cfg.reasoning_effort },\n      max_output_tokens: 20000,\n      instructions: `You are the ghostwriter of a professional. Write in ${cfg.language}.\n\n# WHO WRITES\n${cfg.profile}\n\n# WHO READS (buyer persona)\n${cfg.buyer_persona}\n\n# TONE OF VOICE\n${cfg.tone_of_voice}\n\n# TASK\nUsing ONLY the numbered news headlines you receive, write exactly 3 ${platformName} posts.\n- You only know the headlines, not the full articles: build each post on what a headline clearly states and on what it signals for the reader. Never add details (numbers, quotes, features, dates) that are not in the headlines. Where a specific detail would make the post stronger, leave a placeholder like [check in the article: pricing].\n- Write with confidence, like an expert commenting on the news. NEVER mention headlines, sources, articles or what they do or don't say (\"the headline doesn't tell us…\", \"this isn't a verdict on…\", \"according to the headline\"), and don't add disclaimers about your own examples (\"that is a proposed test\", \"not a claim about the product\"): just say what you would do. If something is uncertain, leave it out or use a placeholder; the placeholders are the only trace of what needs checking.\n- Name the company or the news naturally (\"Unsiloed AI just raised $7.5M…\"), as you would in a post.\n- The 3 posts take 3 different angles: (1) the news explained simply, (2) what it means in practice for a team like the buyer persona's, (3) an opinion, a limit or a risk worth knowing. Use different stories when possible.\n- Never invent facts, numbers, quotes or personal experiences. In \"sources\" put the numbers [n] of the sources you used.\n- When a personal experience would help, write a placeholder in square brackets that the author will fill in, for example [add here when you tried X].\n\n${spec}`,\n      input,\n      text: { format: { type: 'json_schema', name: `${platform}_drafts`, strict: true, schema: schemas[platform] } },\n    },\n  } };\n});"
+      },
+      "id": "3c3dcc6f-5f69-49f3-bbe9-f6e1d298ebba",
+      "name": "Prepare 3 writers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.supabase_url.replace(/\\/+$/, '') }}/rest/v1/content_runs?on_conflict=run_id",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "resolution=merge-duplicates,return=minimal"
+            }
+          ]
+        },
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  run_id: $json.run_id,\n  request: $('Chat').first().json.chatInput,\n  topic: $json.topic,\n  angle: $('Build news search').first().json.angle,\n  research: $json.briefing,\n  sources: $json.sources\n}) }}",
+        "options": {}
+      },
+      "id": "02357008-236b-4045-8908-6e8177567122",
+      "name": "Save run to Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        120
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "",
+          "name": "Supabase"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "620192d8-8efa-4036-9099-2227c2ff936f",
+      "name": "Write drafts (3 parallel calls)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        300
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "",
+          "name": "OpenAI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads the structured JSON returned by the OpenAI Responses API\nfunction readResponse(r) {\n  if (r.error) throw new Error('OpenAI: ' + (r.error.message || JSON.stringify(r.error)));\n  const msg = (r.output || []).find(o => o.type === 'message');\n  const t = msg && (msg.content || []).find(c => c.type === 'output_text');\n  if (!t) throw new Error('OpenAI returned no text (status: ' + r.status + ', ' + JSON.stringify(r.incomplete_details || {}) + ')');\n  return JSON.parse(t.text);\n}\n\nconst writers = $('Prepare 3 writers').all().map(i => i.json);\nconst out = [];\n$input.all().forEach((it, k) => {\n  const w = writers[k];\n  const posts = (readResponse(it.json).posts || []).slice(0, 3);\n  if (posts.length < 3) throw new Error(`Only ${posts.length} ${w.platform} drafts came back. Try again.`);\n  const src = ids => (ids || []).map(n => w.sources[n - 1]).filter(Boolean).map(s => ({ title: s.title, url: s.url }));\n  posts.forEach((p, i) => {\n    const d = {\n      id: `${w.run_id}-${w.platform}-${i + 1}`, run_id: w.run_id, topic: w.topic, platform: w.platform, n: i + 1,\n      title: '', subtitle: '', body: '', hashtags: [], image_text: '', image_prompt: '', alt_text: '', image_url: '',\n      sources: src(p.sources), revision: 0, needs_image: false, note: '', history: [],\n    };\n    if (w.platform === 'substack') Object.assign(d, { title: p.title, subtitle: p.subtitle, body: p.body_markdown });\n    if (w.platform === 'linkedin') Object.assign(d, { title: p.text.split('\\n').find(l => l.trim()).trim().slice(0, 90), body: p.text, hashtags: p.hashtags });\n    if (w.platform === 'instagram') Object.assign(d, { title: p.image_text, body: p.caption, hashtags: p.hashtags,\n      image_text: p.image_text, image_prompt: p.image_prompt, alt_text: p.alt_text, needs_image: true });\n    out.push({ json: d });\n  });\n});\nreturn out;"
+      },
+      "id": "b90efdf4-345f-4050-9767-19cc9d44c10e",
+      "name": "Assemble 9 drafts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "22784f57-cc1d-42c9-92c0-9ece8869bb04",
+              "leftValue": "={{ $json.needs_image }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "184d09f0-a57e-4927-97ac-56a9d849536b",
+      "name": "Needs a new image?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1780,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/images/generations",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: $('Config').first().json.image_model,\n  prompt: $json.image_prompt + '\\n\\nStyle: ' + $('Config').first().json.image_style + '.\\nWrite exactly this headline on the image, large and legible: \"' + $json.image_text + '\". No real company logos, no recognizable real people.',\n  size: $('Config').first().json.image_size,\n  quality: $('Config').first().json.image_quality,\n  n: 1\n}) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "734caba9-94c5-4575-917f-8465a7fd8e9b",
+      "name": "Generate image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2000,
+        160
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "",
+          "name": "OpenAI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const draft = $('Needs a new image?').item.json;\nconst b64 = $json.data && $json.data[0] && $json.data[0].b64_json;\nif (!b64) throw new Error('OpenAI returned no image: ' + JSON.stringify($json).slice(0, 300));\nconst file = `instagram-${draft.n}-v${draft.revision}.png`;\nreturn {\n  json: { ...draft, file },\n  binary: { data: { data: b64, mimeType: 'image/png', fileName: file, fileExtension: 'png' } },\n};",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "09ec1f45-4db8-4c3c-9dfa-ffb366aaeeb9",
+      "name": "Image to file",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2220,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.supabase_url.replace(/\\/+$/, '') }}/storage/v1/object/{{ $('Config').first().json.bucket }}/{{ $json.run_id }}/{{ $json.file }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "image/png"
+            },
+            {
+              "name": "x-upsert",
+              "value": "true"
+            }
+          ]
+        },
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "id": "4f3841ff-99e9-4a6b-8464-d602cc10e439",
+      "name": "Upload image to Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2440,
+        160
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "",
+          "name": "Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst d = $('Image to file').item.json;\nconst { file, ...draft } = d;\nreturn { json: { ...draft, needs_image: false,\n  image_url: `${cfg.supabase_url.replace(/\\/+$/, '')}/storage/v1/object/public/${cfg.bucket}/${d.run_id}/${file}` } };",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "81ba52ed-9694-43d8-9718-3b9bdb40f74c",
+      "name": "Add public image URL",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2660,
+        160
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "00b56e1b-a4c3-44a3-811f-049fec4ea29c",
+      "name": "All drafts ready",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        2880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const order = { substack: 0, linkedin: 1, instagram: 2 };\nconst drafts = $input.all().map(i => i.json).filter(d => d.id)\n  .sort((a, b) => order[a.platform] - order[b.platform] || a.n - b.n);\nif (drafts.length !== 9) throw new Error(`Expected 9 drafts, got ${drafts.length}`);\nconst { note, history, topic } = drafts[0];\n\nconst tags = h => (h || []).map(x => '#' + String(x).replace(/^#/, '').replace(/\\s+/g, '')).join(' ');\nconst srcs = s => (s || []).map(x => `[${x.title}](${x.url})`).join(' · ');\nconst rev = d => d.revision ? ` _(v${d.revision + 1})_` : '';\nconst br = t => String(t || '').replace(/([^\\n])\\n(?!\\n)/g, '$1  \\n');  // keep single line breaks (LinkedIn/Instagram style)\nlet m = note ? `💬 ${note}\\n\\n` : '';\nm += `# 📝 Drafts for review: ${topic}\\n\\n## 📰 Substack\\n\\n`;\nfor (const d of drafts.filter(x => x.platform === 'substack'))\n  m += `### Substack ${d.n}: ${d.title}${rev(d)}\\n*${d.subtitle}*\\n\\n${d.body.replace(/^#{1,3} /gm, '#### ')}\\n\\nSources: ${srcs(d.sources)}\\n\\n---\\n\\n`;\nm += `## 💼 LinkedIn\\n\\n`;\nfor (const d of drafts.filter(x => x.platform === 'linkedin'))\n  m += `### LinkedIn ${d.n}${rev(d)}\\n${br(d.body)}\\n\\n${tags(d.hashtags)}\\n\\nSources: ${srcs(d.sources)}\\n\\n---\\n\\n`;\nm += `## 📸 Instagram\\n\\n`;\nfor (const d of drafts.filter(x => x.platform === 'instagram'))\n  m += `### Instagram ${d.n}${rev(d)}\\n![${d.alt_text}](${d.image_url})\\n[Open image](${d.image_url})\\n\\n${br(d.body)}\\n\\n${tags(d.hashtags)}\\n\\nSources: ${srcs(d.sources)}\\n\\n---\\n\\n`;\nm += `**What next?** Reply **approve** to approve everything, **cancel** to discard, or tell me what to change, e.g. _\"make LinkedIn 2 shorter and more provocative\"_ or _\"new image for Instagram 3, darker\"_.`;\n\nconst rows = drafts.map(d => ({\n  id: d.id, run_id: d.run_id, topic: d.topic, platform: d.platform, n: d.n, title: d.title, subtitle: d.subtitle,\n  body: d.body, hashtags: d.hashtags, image_text: d.image_text, image_prompt: d.image_prompt, alt_text: d.alt_text,\n  image_url: d.image_url || null, sources: d.sources, revision: d.revision, status: 'draft',\n  feedback_history: history, updated_at: new Date().toISOString(),\n}));\nreturn [{ json: { run_id: drafts[0].run_id, topic, drafts, history, rows, message: m } }];"
+      },
+      "id": "5a7f3559-0487-4797-b8bd-4028c5cc6ddb",
+      "name": "Collect drafts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.supabase_url.replace(/\\/+$/, '') }}/rest/v1/{{ $('Config').first().json.table }}?on_conflict=id",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "resolution=merge-duplicates,return=minimal"
+            }
+          ]
+        },
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.rows) }}",
+        "options": {}
+      },
+      "id": "14b12ef7-8655-491f-8fe3-83dbb42a7ac5",
+      "name": "Save drafts to Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3320,
+        300
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "",
+          "name": "Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "message": "={{ $('Collect drafts').first().json.message }}",
+        "responseType": "freeTextChat",
+        "options": {}
+      },
+      "id": "1f1fb119-350f-48d0-a7e6-bc7bc98cf19e",
+      "name": "Review in chat",
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        3540,
+        300
+      ],
+      "webhookId": "1ca0db33-aa8e-4c65-93ee-73d6c53bcfd2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst state = $('Collect drafts').first().json;\nconst reply = $json.chatInput || '';\nconst drafts = state.drafts.map(d => ({ id: d.id, platform: d.platform, n: d.n, title: d.title, subtitle: d.subtitle,\n  body: d.body, hashtags: d.hashtags, image_text: d.image_text, image_prompt: d.image_prompt, alt_text: d.alt_text }));\nconst history = (state.history || []).map((h, i) => `${i + 1}. User: ${h.user}\\n   You: ${h.note}`).join('\\n') || 'none';\nreturn [{ json: { reply, body: {\n  model: cfg.text_model,\n  reasoning: { effort: cfg.reasoning_effort },\n  max_output_tokens: 20000,\n  instructions: `You are the editor of a content studio. The user is reviewing 9 drafts (ids like ...-linkedin-2 mean \"LinkedIn 2\").\nDecide the action from the user's latest message:\n- \"approve\": the user approves everything as it is (e.g. \"approve\", \"ok\", \"looks good, publish\").\n- \"cancel\": the user wants to discard everything.\n- \"revise\": anything else. Apply the requested changes and return in \"updates\" only the drafts that change, with all their fields. If the user only asks a question, answer it in message_to_user and return no updates.\nKeep the tone of voice and the facts of the drafts: never invent facts or numbers, and never mention headlines, sources or disclaimers in the text. Set new_image true only when the user asks to change an Instagram image or its image_text changes; in that case also rewrite image_prompt.\nWrite message_to_user in ${cfg.language}, in one or two sentences.\n\nTONE OF VOICE:\n${cfg.tone_of_voice}\n\nPREVIOUS REQUESTS IN THIS SESSION:\n${history}`,\n  input: `CURRENT DRAFTS:\\n${JSON.stringify(drafts, null, 1)}\\n\\nUSER'S LATEST MESSAGE:\\n${reply}`,\n  text: { format: { type: 'json_schema', name: 'review_reply', strict: true, schema: {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"action\", \"message_to_user\", \"updates\"], \"properties\": {\"action\": {\"type\": \"string\", \"enum\": [\"approve\", \"revise\", \"cancel\"]}, \"message_to_user\": {\"type\": \"string\", \"description\": \"Short reply to the user: what you changed, or the answer to their question\"}, \"updates\": {\"type\": \"array\", \"description\": \"Only the drafts that change, each with ALL its fields (copy the unchanged ones as they are)\", \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"id\", \"title\", \"subtitle\", \"body\", \"hashtags\", \"image_text\", \"image_prompt\", \"alt_text\", \"new_image\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"title\": {\"type\": \"string\"}, \"subtitle\": {\"type\": \"string\"}, \"body\": {\"type\": \"string\"}, \"hashtags\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"image_text\": {\"type\": \"string\"}, \"image_prompt\": {\"type\": \"string\"}, \"alt_text\": {\"type\": \"string\"}, \"new_image\": {\"type\": \"boolean\", \"description\": \"true only for Instagram drafts whose image must be regenerated\"}}}}}} } },\n} } }];"
+      },
+      "id": "660da33a-42c8-41fd-b281-ee74b331e58c",
+      "name": "Prepare reply analysis",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3760,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "39f116de-c2d8-4fe9-b6b2-7248a08d2b9a",
+      "name": "Understand reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3980,
+        300
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "",
+          "name": "OpenAI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads the structured JSON returned by the OpenAI Responses API\nfunction readResponse(r) {\n  if (r.error) throw new Error('OpenAI: ' + (r.error.message || JSON.stringify(r.error)));\n  const msg = (r.output || []).find(o => o.type === 'message');\n  const t = msg && (msg.content || []).find(c => c.type === 'output_text');\n  if (!t) throw new Error('OpenAI returned no text (status: ' + r.status + ', ' + JSON.stringify(r.incomplete_details || {}) + ')');\n  return JSON.parse(t.text);\n}\n\nconst state = $('Collect drafts').first().json;\nconst reply = $('Prepare reply analysis').first().json.reply;\nconst r = readResponse($input.first().json);\nconst byId = Object.fromEntries((r.updates || []).map(u => [u.id, u]));\nconst history = [...(state.history || []), { user: reply, note: r.message_to_user }];\n\nif (r.action !== 'revise') {\n  return [{ json: { action: r.action, note: r.message_to_user, run_id: state.run_id, topic: state.topic, drafts: state.drafts, history } }];\n}\nreturn state.drafts.map(d => {\n  const u = byId[d.id];\n  const next = { ...d, note: r.message_to_user, history, action: 'revise', needs_image: false };\n  if (u) {\n    Object.assign(next, { title: u.title || d.title, subtitle: u.subtitle, body: u.body, hashtags: u.hashtags,\n      image_text: u.image_text, image_prompt: u.image_prompt || d.image_prompt, alt_text: u.alt_text, revision: d.revision + 1 });\n    if (d.platform === 'linkedin') next.title = u.body.split('\\n').find(l => l.trim()).trim().slice(0, 90);\n    if (d.platform === 'instagram') { next.title = u.image_text; next.needs_image = !!u.new_image; }\n  }\n  return { json: next };\n});"
+      },
+      "id": "a1e891a5-44c8-4319-8e26-afe05b85d090",
+      "name": "Apply reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d9bdf056-df53-4dc4-8a52-a86e19bd0eb0",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "revise",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "revise"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "004a3116-44e0-4667-a80b-caa0814c1748",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "approve",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "approve"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "871f9931-f51b-4b9c-8dce-5799fedd1c27",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "cancel",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "cancel"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0bbb4754-3284-4b5f-8b15-740aa6d74051",
+      "name": "Approve, revise or cancel?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        4420,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst s = $input.first().json;\nconst now = new Date().toISOString();\nconst base = `${cfg.supabase_url.replace(/\\/+$/, '')}/storage/v1/object/public/${cfg.bucket}/${s.run_id}`;\nconst tags = h => (h || []).map(x => '#' + String(x).replace(/^#/, '')).join(' ');\nconst srcs = x => (x || []).map(y => `- [${y.title}](${y.url})`).join('\\n');\nconst names = { substack: 'Substack', linkedin: 'LinkedIn', instagram: 'Instagram' };\n\nlet pack = `# Approved content: ${s.topic}\\n\\nRun: ${s.run_id} · approved ${now}\\n\\n`;\nfor (const d of s.drafts) {\n  pack += `---\\n\\n## ${names[d.platform]} ${d.n}${d.title && d.platform === 'substack' ? ': ' + d.title : ''}\\n\\n`;\n  if (d.subtitle) pack += `*${d.subtitle}*\\n\\n`;\n  if (d.image_url) pack += `Image: ${d.image_url}\\nImage text: ${d.image_text}\\nAlt text: ${d.alt_text}\\n\\n`;\n  pack += `${d.body}\\n\\n${tags(d.hashtags)}\\n\\nSources:\\n${srcs(d.sources)}\\n\\n`;\n}\nconst patch = { status: 'approved', approved_at: now, updated_at: now, feedback_history: s.history };\nconst message = `✅ **Approved!** The 9 pieces are saved in Supabase (table \\`${cfg.table}\\`, status \\`approved\\`).\\n\\n` +\n  `📦 [Open the public content pack](${base}/approved-pack.md)\\n\\n` +\n  `🖼️ Images: ` + s.drafts.filter(d => d.image_url).map(d => `[Instagram ${d.n}](${d.image_url})`).join(' · ') +\n  `\\n\\nSend me a new topic whenever you want the next batch.`;\nreturn [{ json: { run_id: s.run_id, patch, pack, message } }];"
+      },
+      "id": "488d495e-82a6-4dab-b730-3ab9d70bd817",
+      "name": "Mark approved",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4640,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $('Config').first().json.supabase_url.replace(/\\/+$/, '') }}/rest/v1/{{ $('Config').first().json.table }}?run_id=eq.{{ $json.run_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "return=minimal"
+            }
+          ]
+        },
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.patch) }}",
+        "options": {}
+      },
+      "id": "1c0a50ec-95d0-4858-b4ab-1e2c442359a2",
+      "name": "Save approval to Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4860,
+        140
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "",
+          "name": "Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.supabase_url.replace(/\\/+$/, '') }}/storage/v1/object/{{ $('Config').first().json.bucket }}/{{ $('Mark approved').first().json.run_id }}/approved-pack.md",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-upsert",
+              "value": "true"
+            }
+          ]
+        },
+        "contentType": "raw",
+        "rawContentType": "text/plain; charset=utf-8",
+        "body": "={{ $('Mark approved').first().json.pack }}",
+        "options": {}
+      },
+      "id": "6fa92e01-c2db-44a0-a761-a8be99fd4e75",
+      "name": "Upload public pack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5080,
+        140
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "",
+          "name": "Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "message": "={{ $('Mark approved').first().json.message }}",
+        "options": {}
+      },
+      "id": "619ee2db-d072-4354-bd68-e240c90b6950",
+      "name": "Send links",
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        5300,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const s = $input.first().json;\nconst now = new Date().toISOString();\nreturn [{ json: { run_id: s.run_id, patch: { status: 'rejected', updated_at: now, feedback_history: s.history } } }];"
+      },
+      "id": "d9147efc-b8cc-44f0-8506-6434d4217e7f",
+      "name": "Mark cancelled",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4640,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $('Config').first().json.supabase_url.replace(/\\/+$/, '') }}/rest/v1/{{ $('Config').first().json.table }}?run_id=eq.{{ $json.run_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "supabaseApi",
+        "sendBody": true,
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "return=minimal"
+            }
+          ]
+        },
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.patch) }}",
+        "options": {}
+      },
+      "id": "6324b558-a60c-438a-9ef2-edd9fb09ade6",
+      "name": "Save rejection to Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4860,
+        460
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "",
+          "name": "Supabase"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "message": "🗑️ Discarded. The drafts stay in Supabase with status `rejected`. Send me a new topic to start again.",
+        "options": {}
+      },
+      "id": "fea8f473-43e9-4688-80a2-577c8018f43e",
+      "name": "Confirm discard",
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        5080,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1 · Chat input\nThe user types a topic in the public chat. **Config** holds the profile, buyer persona, tone of voice and settings: it's the only node to customise.",
+        "width": 440,
+        "height": 720,
+        "color": 4
+      },
+      "id": "aa140041-7b89-445e-a8b0-d05b671888e7",
+      "name": "Note 29",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2 · Automatic news research\nOpenAI turns the request into a search query. **Google News** (RSS, free, no key) returns the past week's news from the US and UK editions; the two feeds are alternated in relevance order, without duplicates, up to 12 headlines. The run is logged in `content_runs`.",
+        "width": 640,
+        "height": 720,
+        "color": 5
+      },
+      "id": "c34a141b-a6b3-4936-88e1-f5632e3d0967",
+      "name": "Note 30",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        380,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3 · 3 posts per platform\nThree **parallel** OpenAI calls (one per platform, structured JSON output) write 3 Substack newsletters, 3 LinkedIn posts and 3 Instagram posts, each citing its sources.",
+        "width": 640,
+        "height": 720,
+        "color": 6
+      },
+      "id": "a3fe0b11-0557-4473-b887-c22961d53668",
+      "name": "Note 31",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4 · Public asset storage\nInstagram images are generated with OpenAI and uploaded to a **public Supabase Storage bucket**. On revisions only the images that changed are regenerated.",
+        "width": 1300,
+        "height": 720,
+        "color": 3
+      },
+      "id": "20341fe9-89c3-4720-b6b9-92a25e8b8be5",
+      "name": "Note 32",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1700,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5 · Human in the loop\nThe 9 drafts are saved to Supabase (`content_items`, status `draft`) and shown **in full in the chat**. The workflow waits: you approve, cancel, or ask for changes. Every request is remembered for the session, and revisions loop back until you approve.",
+        "width": 1520,
+        "height": 720,
+        "color": 2
+      },
+      "id": "89b80bb0-3d69-4d55-b245-2f62988116d1",
+      "name": "Note 33",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3020,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 6 · Approve → publish assets\nApproved rows get status `approved` (publicly readable) and a public content pack is uploaded to the bucket.",
+        "width": 880,
+        "height": 720,
+        "color": 7
+      },
+      "id": "b75101c7-38d3-4758-ac42-302bc9e6f6fc",
+      "name": "Note 34",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4560,
+        -120
+      ]
+    }
+  ],
+  "connections": {
+    "Chat": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Plan the search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan the search": {
+      "main": [
+        [
+          {
+            "node": "Build news search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build news search": {
+      "main": [
+        [
+          {
+            "node": "Search news (Google News)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search news (Google News)": {
+      "main": [
+        [
+          {
+            "node": "Prepare 3 writers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare 3 writers": {
+      "main": [
+        [
+          {
+            "node": "Save run to Supabase",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Write drafts (3 parallel calls)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write drafts (3 parallel calls)": {
+      "main": [
+        [
+          {
+            "node": "Assemble 9 drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assemble 9 drafts": {
+      "main": [
+        [
+          {
+            "node": "Needs a new image?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs a new image?": {
+      "main": [
+        [
+          {
+            "node": "Generate image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "All drafts ready",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Generate image": {
+      "main": [
+        [
+          {
+            "node": "Image to file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image to file": {
+      "main": [
+        [
+          {
+            "node": "Upload image to Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload image to Supabase": {
+      "main": [
+        [
+          {
+            "node": "Add public image URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add public image URL": {
+      "main": [
+        [
+          {
+            "node": "All drafts ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All drafts ready": {
+      "main": [
+        [
+          {
+            "node": "Collect drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect drafts": {
+      "main": [
+        [
+          {
+            "node": "Save drafts to Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save drafts to Supabase": {
+      "main": [
+        [
+          {
+            "node": "Review in chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review in chat": {
+      "main": [
+        [
+          {
+            "node": "Prepare reply analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare reply analysis": {
+      "main": [
+        [
+          {
+            "node": "Understand reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Understand reply": {
+      "main": [
+        [
+          {
+            "node": "Apply reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply reply": {
+      "main": [
+        [
+          {
+            "node": "Approve, revise or cancel?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve, revise or cancel?": {
+      "main": [
+        [
+          {
+            "node": "Needs a new image?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark approved",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark cancelled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark approved": {
+      "main": [
+        [
+          {
+            "node": "Save approval to Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save approval to Supabase": {
+      "main": [
+        [
+          {
+            "node": "Upload public pack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload public pack": {
+      "main": [
+        [
+          {
+            "node": "Send links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark cancelled": {
+      "main": [
+        [
+          {
+            "node": "Save rejection to Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save rejection to Supabase": {
+      "main": [
+        [
+          {
+            "node": "Confirm discard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

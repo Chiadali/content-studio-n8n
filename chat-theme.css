@@ -1,0 +1,130 @@
+/* Content Studio · n8n-style chat theme (Chat node → Options → Custom Chat Styling) */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #0e0918;          /* n8n dark */
+  --panel: #1b1528;       /* node card */
+  --panel-2: #231b33;
+  --line: #2f2642;
+  --text: #f4f1fa;
+  --muted: #a49cb6;
+  --pink: #ea4b71;        /* n8n brand */
+  --orange: #ff9b5b;
+  --purple: #7a5af8;
+  --grad: linear-gradient(135deg, var(--pink) 0%, #f2665c 55%, var(--orange) 100%);
+
+  --chat--font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --chat--color--primary: var(--pink);
+  --chat--color--primary-shade-50: #d93f64;
+  --chat--color--primary--shade-100: #c93659;
+  --chat--color--secondary: var(--pink);
+  --chat--color-secondary-shade-50: #d93f64;
+  --chat--color-dark: var(--text);
+  --chat--color-typing: var(--muted);
+
+  --chat--header--background: rgba(14, 9, 24, 0.82);
+  --chat--header--color: var(--text);
+  --chat--header--padding: 16px max(24px, calc((100% - 820px) / 2));
+  --chat--heading--font-size: 1.15rem;
+  --chat--subtitle--font-size: 0.82rem;
+  --chat--subtitle--line-height: 1.4;
+  --chat--body--background: transparent;
+  --chat--footer--background: transparent;
+  --chat--footer--padding: 12px 24px 22px;
+  --chat--footer--border-top: none;
+
+  --chat--message--font-size: 0.95rem;
+  --chat--message-line-height: 1.65;
+  --chat--message--padding: 22px 26px;
+  --chat--message--border-radius: 14px;
+  --chat--message--margin-bottom: 14px;
+  --chat--message--bot--background: var(--panel);
+  --chat--message--bot--color: var(--text);
+  --chat--message--bot--border: 1px solid var(--line);
+  --chat--message--user--background: var(--pink);
+  --chat--message--user--color: #ffffff;
+  --chat--message--pre--background: var(--panel-2);
+  --chat--messages-list--padding: 28px 24px;
+
+  --chat--input--container--background: var(--panel);
+  --chat--input--container--border: 1px solid var(--line);
+  --chat--input--container--border-radius: 14px;
+  --chat--input--background: transparent;
+  --chat--input--text-color: var(--text);
+  --chat--input--send--button--color: var(--pink);
+}
+
+/* n8n canvas: dark background with the dotted grid */
+html, body, #n8n-chat { background: var(--bg); color: var(--text); }
+.chat-layout {
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Header with an n8n-like node-chain mark */
+.chat-layout .chat-header { position: sticky; top: 0; z-index: 2; backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.chat-layout .chat-heading { justify-content: flex-start; }
+.chat-layout .chat-header h1 { font-weight: 700; letter-spacing: -0.01em; margin: 0; display: flex; align-items: center; gap: 10px; }
+.chat-layout .chat-header h1::before {
+  content: ''; width: 34px; height: 12px; flex: none;
+  background:
+    radial-gradient(circle at 6px 6px, #fff 3px, transparent 3.5px),
+    radial-gradient(circle at 17px 6px, #fff 3px, transparent 3.5px),
+    radial-gradient(circle at 28px 6px, #fff 3px, transparent 3.5px),
+    linear-gradient(#fff, #fff) center / 22px 2px no-repeat;
+  filter: drop-shadow(0 0 6px rgba(234, 75, 113, 0.6));
+}
+.chat-layout .chat-header h1::after {
+  content: 'n8n'; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px;
+  background: var(--grad); color: #fff;
+}
+.chat-layout .chat-header p { color: var(--muted); margin: 4px 0 0; }
+
+/* Centered reading column */
+.chat-messages-list, .chat-layout .chat-footer > * { max-width: 820px; margin-left: auto; margin-right: auto; }
+.chat-messages-list { width: 100%; box-sizing: border-box; }
+
+/* Messages = n8n nodes: dark cards, gradient accent on the left */
+.chat-message { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35); }
+.chat-message.chat-message-from-bot { border-bottom-left-radius: 4px; max-width: 100%; border-left: 3px solid var(--pink) !important; }
+.chat-message.chat-message-from-user {
+  background: var(--grad) !important; border-bottom-right-radius: 4px; max-width: 75%; padding: 12px 18px;
+  box-shadow: 0 8px 24px rgba(234, 75, 113, 0.35);
+}
+.chat-message.chat-message-from-user p { margin: 0; }
+
+/* Draft typography */
+.chat-message-markdown h1 { font-size: 1.3rem; font-weight: 700; margin: 0 0 18px; letter-spacing: -0.01em; }
+.chat-message-markdown h2 {
+  display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: #fff; background: var(--grad); padding: 5px 12px; border-radius: 6px; margin: 10px 0 4px;
+}
+.chat-message-markdown h3 { font-size: 1.02rem; font-weight: 600; margin: 22px 0 6px; color: #fff; }
+.chat-message-markdown h4 { font-size: 0.92rem; font-weight: 600; margin: 18px 0 6px; color: var(--orange); }
+.chat-message-markdown p { margin: 0 0 10px; }
+.chat-message-markdown em { color: var(--muted); }
+.chat-message-markdown strong { font-weight: 600; color: #fff; }
+.chat-message-markdown a { color: #ff8aa6; text-decoration: none; border-bottom: 1px solid rgba(234, 75, 113, 0.35); }
+.chat-message-markdown a:hover { color: #fff; border-bottom-color: var(--pink); }
+.chat-message-markdown hr { border: 0; height: 1px; background: var(--line); margin: 22px 0; }
+.chat-message-markdown img {
+  display: block; width: 100%; max-width: 360px; border-radius: 12px; margin: 8px 0;
+  border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.chat-message-markdown code { background: var(--panel-2); padding: 2px 6px; border-radius: 4px; }
+
+/* Input */
+.chat-inputs { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); overflow: hidden; }
+.chat-inputs textarea { font-family: var(--chat--font-family); color: var(--text) !important; background: transparent !important; padding: 14px 16px !important; }
+.chat-inputs textarea::placeholder { color: var(--muted); }
+.chat-input-send-button, .chat-input-file-button { background: transparent !important; }
+.chat-input-send-button:hover { color: var(--orange); }
+
+/* Typing dots in brand colour */
+.chat-message-typing .chat-message-typing-circle { background: var(--pink); }
+
+@media (max-width: 640px) {
+  :root { --chat--messages-list--padding: 18px 14px; --chat--message--padding: 16px 18px; --chat--header--padding: 14px 16px; }
+  .chat-message.chat-message-from-user { max-width: 88%; }
+}
